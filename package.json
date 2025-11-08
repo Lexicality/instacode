@@ -1,0 +1,20 @@
+{
+  "name": "instacode",
+  "version": "0.0.1",
+  "description": "Turn your code into instagram photos",
+  "browser": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "test": "echo 'No tests' >&2 && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lexicality/instacode.git"
+  },
+  "author": "Lexi Robinson <lexi@lexi.org.uk>",
+  "license": "EUPL-1.2",
+  "bugs": {
+    "url": "https://github.com/Lexicality/instacode/issues"
+  },
+  "homepage": "https://github.com/Lexicality/instacode#readme"
+}
