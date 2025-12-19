@@ -1,24 +1,24 @@
-import "./style.css";
-import typescriptLogo from "./typescript.svg";
-import viteLogo from "/vite.svg";
-import { setupCounter } from "./counter.ts";
+import Prism from "prismjs";
+//import { languages, highlightElement } from "prismjs";
+//import loadLanguages from "prismjs/components/index";
 
-document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
-	<div>
-		<a href="https://vite.dev" target="_blank">
-			<img src="${viteLogo}" class="logo" alt="Vite logo" />
-		</a>
-		<a href="https://www.typescriptlang.org/" target="_blank">
-			<img src="${typescriptLogo}" class="logo vanilla" alt="TypeScript logo" />
-		</a>
-		<h1>Vite + TypeScript</h1>
-		<div class="card">
-			<button id="counter" type="button"></button>
-		</div>
-		<p class="read-the-docs">
-			Click on the Vite and TypeScript logos to learn more
-		</p>
-	</div>
-`;
+import "./style.scss";
 
-setupCounter(document.querySelector<HTMLButtonElement>("#counter")!);
+Prism.manual = true;
+
+let form = document.getElementById("form")! as HTMLFormElement;
+let target = document.getElementById("prettified") as HTMLDivElement;
+
+function onSubmit(event: SubmitEvent) {
+	event.preventDefault();
+	let inputCode = form.elements.namedItem("code") as HTMLTextAreaElement;
+	let codeEL = document.createElement("code");
+	codeEL.textContent = inputCode.value;
+	codeEL.classList.add("language-javascript");
+	let preEl = document.createElement("pre");
+	preEl.appendChild(codeEL);
+	target.replaceChildren(preEl);
+	Prism.highlightElement(codeEL);
+}
+
+form.addEventListener("submit", onSubmit);

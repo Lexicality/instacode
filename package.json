@@ -10,6 +10,8 @@
     "test": "echo 'No tests' >&2 && exit 1"
   },
   "devDependencies": {
+    "@types/prismjs": "^1.26.5",
+    "sass-embedded": "^1.97.0",
     "typescript": "~5.9.3",
     "vite": "^7.2.4"
   },
@@ -22,5 +24,8 @@
   "bugs": {
     "url": "https://github.com/Lexicality/instacode/issues"
   },
-  "homepage": "https://github.com/Lexicality/instacode#readme"
+  "homepage": "https://github.com/Lexicality/instacode#readme",
+  "dependencies": {
+    "prismjs": "^1.30.0"
+  }
 }
